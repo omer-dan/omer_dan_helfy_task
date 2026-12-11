@@ -6,19 +6,21 @@ const router = express.Router();
 let tasks = [
   {
     id: 1,
-    title: 'Set up the backend',
-    description: 'Express server with in-memory tasks',
-    completed: true,
-    createdAt: new Date(),
-    priority: 'high',
-  },
-  {
-    id: 2,
-    title: 'Build the carousel',
-    description: 'Endless loop, no libraries',
+    title: 'Give Omer a job offer',
+    description: 'Should do it fast before he takes another offer',
     completed: false,
     createdAt: new Date(),
     priority: 'high',
+    dueDate: '2026-12-13',
+  },
+  {
+    id: 2,
+    title: 'Cancel other candidates interviews',
+    description: 'pointless to interview them if we already have Omer',
+    completed: false,
+    createdAt: new Date(),
+    priority: 'high',
+    dueDate: '2026-12-15',
   },
 ];
 let nextId = 3;
@@ -37,7 +39,7 @@ router.get('/', (req, res) => {
 });
 
 router.post('/', validateTask(), (req, res) => {
-  const { title, description = '', priority = 'medium' } = req.body;
+  const { title, description = '', priority = 'medium', dueDate = null } = req.body;
 
   const task = {
     id: nextId++,
@@ -46,6 +48,7 @@ router.post('/', validateTask(), (req, res) => {
     completed: false,
     createdAt: new Date(),
     priority,
+    dueDate,
   };
 
   tasks.push(task);
@@ -56,11 +59,12 @@ router.put('/:id', validateTask(true), (req, res) => {
   const task = findTask(req, res);
   if (!task) return;
 
-  const { title, description, priority, completed } = req.body;
+  const { title, description, priority, completed, dueDate } = req.body;
   if (title !== undefined) task.title = title.trim();
   if (description !== undefined) task.description = description.trim();
   if (priority !== undefined) task.priority = priority;
   if (completed !== undefined) task.completed = completed;
+  if (dueDate !== undefined) task.dueDate = dueDate;
 
   res.json(task);
 });
