@@ -1,0 +1,289 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #edf0f5;
+  color: #000206;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+.app {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px 16px;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.app-header p,
+.loading,
+.task-date {
+  color: #777;
+}
+
+.loading {
+  text-align: center;
+  padding: 60px 0;
+}
+
+.error-banner {
+  display: flex;
+  justify-content: space-between;
+  background: #feeaea;
+  color: #9d2424;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+}
+
+.error-banner button {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* form */
+.task-form {
+  background: #ffffff;
+  border: 1px solid #dfdfdf;
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.task-form.editing {
+  border-color: #2b6de7ea;
+}
+
+.task-form h2 {
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+
+.task-form input,
+.task-form textarea,
+.task-form select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  background: #fff;
+}
+
+.form-row {
+  align-items: flex-end;
+}
+
+.form-row select {
+  margin-bottom: 0;
+}
+
+.form-error {
+  color: #c43626;
+  font-size: 13px;
+  margin: -4px 0 10px;
+}
+
+.form-row,
+.form-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-primary,
+.btn-secondary {
+  padding: 10px 18px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  background: #fff;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: #2d6cdf;
+  border-color: #2d6cdf;
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: #1f56bd;
+}
+
+/* filter */
+.task-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.task-filter select {
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.overdue-check {
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* task card */
+.task-item {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-left: 5px solid #f4a527;
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.task-item.priority-high {
+  border-left-color: #df4046;
+}
+
+.task-item.priority-low {
+  border-left-color: #2da26a;
+}
+
+.task-top,
+.task-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+}
+
+.badge {
+  background: #fff4dc;
+  color: #9d6a0b;
+  font-size: 12px;
+  padding: 2px 10px;
+  border-radius: 20px;
+  text-transform: capitalize;
+}
+
+.priority-high .badge {
+  background: #fdecec;
+  color: #9e2525;
+}
+
+.priority-medium .badge {
+  background: #fdecec;
+  color: #9d6a0b;
+}
+
+.priority-low .badge {
+  background: #e1f6eb;
+  color: #1e744a;
+}
+
+.task-item h3 {
+  margin: 12px 0 4px;
+  font-size: 16px;
+}
+
+.task-item.done h3 {
+  text-decoration: line-through;
+  color: #8a8a8a;
+}
+
+.task-desc {
+  margin: 0;
+  font-size: 14px;
+  color: #757575;
+  line-height: 1.4;
+  max-height: 60px;
+  overflow: hidden;
+}
+
+.task-actions {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid #eee;
+}
+
+.task-actions button {
+  background: none;
+  border: none;
+  color: #2d6cdf;
+  padding: 4px 6px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.task-actions button:hover {
+  background: #eef3fd;
+}
+
+/* due date */
+.due-label {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: #777;
+}
+
+.task-form .due-input {
+  margin-bottom: 0;
+  /* iOS Safari gives date inputs a built-in min width that ignores width: 100% */
+  display: block;
+  min-width: 0;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* select and date input have different default heights, so fix them */
+.form-row select,
+.task-form .due-input,
+.form-buttons button {
+  height: 42px;
+}
+
+.task-due {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: #777;
+}
+
+.task-item.overdue {
+  background: #fff5f5;
+}
+
+.task-item.overdue .task-due {
+  color: #c0392b;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .form-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
