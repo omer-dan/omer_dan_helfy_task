@@ -1,0 +1,102 @@
+.carousel {
+  --step: 290px;
+  --card-width: 270px;
+}
+
+.carousel-stage {
+  position: relative;
+  height: 270px;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.carousel-card {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  width: var(--card-width);
+  height: 230px;
+  margin-left: calc(var(--card-width) / -2);
+  transform: translateX(calc(var(--offset) * var(--step))) scale(1);
+  transition: transform 0.45s ease, opacity 0.45s ease;
+  animation: fade-in 0.45s ease;
+  will-change: transform;
+}
+
+.carousel-card.center {
+  z-index: 3;
+}
+
+.carousel-card.side {
+  transform: translateX(calc(var(--offset) * var(--step))) scale(0.86);
+  opacity: 0.5;
+  z-index: 2;
+  cursor: pointer;
+}
+
+.carousel-card.side * {
+  pointer-events: none;
+}
+
+.carousel-card.hidden {
+  transform: translateX(calc(var(--offset) * var(--step))) scale(0.75);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.carousel-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.carousel-controls button {
+  min-width: 40px;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid #d6d9e0;
+  border-radius: 20px;
+  background: #fff;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.carousel-controls button:hover {
+  background: #f0f3f8;
+  border-color: #b9c0cc;
+}
+
+.carousel-count {
+  font-size: 13px;
+  color: #777;
+  min-width: 40px;
+}
+
+.carousel-empty {
+  text-align: center;
+  color: #777;
+  padding: 60px 0;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .carousel {
+    --step: 200px;
+    --card-width: 230px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-card {
+    transition: none;
+    animation: none;
+  }
+}
